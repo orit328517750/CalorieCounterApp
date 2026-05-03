@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MyCal - דשבורד</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <button id="btnLogout" class="btn btn-ghost">🚪 התנתק</button>
+      <h1 class="header-title" id="welcomeText">שלום</h1>
+      <div style="width:100px"></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Progress card -->
+    <div class="card card-gradient">
+      <h2 class="text-center" style="color: white; margin-bottom: 1rem;">צריכת קלוריות היום</h2>
+      <div class="calorie-meter">
+        <div class="meter-circle">
+          <svg width="200" height="200">
+            <circle cx="100" cy="100" r="88" stroke="rgba(255,255,255,0.2)" stroke-width="12" fill="none"/>
+            <circle id="progressCircle" cx="100" cy="100" r="88" stroke="white" stroke-width="12" fill="none"
+                    stroke-linecap="round" style="transition: stroke-dashoffset 0.5s ease;"></circle>
+          </svg>
+          <div class="meter-text">
+            <div class="meter-value" id="caloriesConsumed">0</div>
+            <div class="meter-label">מתוך <span id="dailyGoal">2000</span></div>
+          </div>
+        </div>
+
+        <div class="meter-stats">
+          <div class="meter-stat">
+            <div class="meter-stat-value" id="percentage">0%</div>
+            <div class="meter-stat-label">נצרך</div>
+          </div>
+          <div class="meter-stat">
+            <div class="meter-stat-value" id="remaining">2000</div>
+            <div class="meter-stat-label">נותר</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Goal + actions -->
+    <div class="card">
+      <div class="flex-between mb-2">
+        <h2>יעד יומי</h2>
+        <div style="display:flex; gap:8px;">
+          <button id="btnChangeGoal" class="btn btn-secondary">✏️ שנה יעד</button>
+          <a href="weekly-report.html" class="btn btn-outline" style="text-decoration:none;">📊 דוח שבועי</a>
+        </div>
+      </div>
+      <div class="text-center mt-3">
+        <div style="font-size:2rem; color:var(--primary-color);" id="currentGoal">2000</div>
+        <div class="text-muted">קלוריות ליום</div>
+      </div>
+    </div>
+
+    <!-- Search + add food -->
+    <div class="card">
+      <h2>חיפוש והוספת מאכל</h2>
+      <div style="display:flex; gap:12px; align-items:center; margin-bottom:1rem;">
+        <input id="foodSearchInput" placeholder="הקלד שם מאכל..." class="form-input" style="flex:1" />
+        <button id="btnFoodSearch" class="btn btn-primary">חפש</button>
+        <button id="btnShowAllFoods" class="btn btn-secondary">הצג את כל המאכלים</button>
+        <button id="btnFoodClear" class="btn btn-ghost">נקה</button>
+      </div>
+
+     <button id="btnCustomFood" class="btn btn-secondary">➕ מאכל אחר</button>
+
+      <div id="loader" class="empty-state" style="display:none;">טוען...</div>
+
+      <div id="searchResults" class="grid grid-3"></div>
+    </div>
+
+    <!-- Today's foods -->
+    <div class="card">
+      <div class="flex-between mb-2">
+        <h2>מאכלים שנצרכו היום</h2>
+      </div>
+      <div id="todayFoodsList" class="food-list"></div>
+    </div>
+  </div>
+
+  <!-- Change goal modal -->
+  <div id="goalModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">שינוי יעד יומי</h2>
+      </div>
+      <form id="goalForm">
+        <div class="form-group">
+          <label class="form-label" for="newGoal">יעד קלוריות יומי</label>
+          <input id="newGoal" class="form-input" type="number" min="500" max="8000" required />
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="submit" class="btn btn-primary" style="flex:1">שמור</button>
+          <button type="button" id="closeGoalModal" class="btn btn-ghost" style="flex:1">ביטול</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Modal System -->
+  <div id="customModal" class="custom-modal">
+    <div class="custom-modal-overlay"></div>
+    <div class="custom-modal-content">
+      <div class="custom-modal-header">
+        <h3 class="custom-modal-title" id="customModalTitle"></h3>
+      </div>
+      <div class="custom-modal-body">
+        <p class="custom-modal-message" id="customModalMessage"></p>
+        <div class="custom-modal-input-wrapper" id="customModalInputWrapper" style="display:none;">
+          <label class="form-label" id="customModalInputLabel"></label>
+          <input 
+            type="number" 
+            class="form-input custom-modal-input" 
+            id="customModalInput"
+            min="1"
+            step="1"
+          />
+        </div>
+      </div>
+      <div class="custom-modal-footer">
+        <button class="btn btn-primary" id="customModalConfirm">אישור</button>
+        <button class="btn btn-ghost" id="customModalCancel" style="display:none;">ביטול</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyCal - הוסף מאכל</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div style="width: 100px;"></div>
+            <h1 class="header-title">הוסף מאכל</h1>
+            <a href="dashboard.html" class="btn btn-ghost">
+                ← חזור
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Search -->
+        <div class="card">
+            <h2 class="mb-3">חיפוש מאכל</h2>
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="form-input search-input" 
+                    placeholder="הקלד שם מאכל..."
+                >
+            </div>
+        </div>
+
+        <!-- Food Results -->
+        <div class="card">
+            <h2 class="mb-3">תוצאות חיפוש</h2>
+            <div id="foodResults" class="grid grid-2">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Selected Food -->
+        <div id="selectedFoodCard" class="card" style="display: none; border-top: 4px solid var(--primary-color);">
+            <h2 class="mb-3">הוסף למעקב</h2>
+            
+            <div id="selectedFoodPreview" class="food-item mb-3">
+                <!-- Will be populated by JavaScript -->
+            </div>
+
+            <form id="addFoodForm">
+                <div class="form-group">
+                    <label class="form-label" for="amount">כמות (גרם)</label>
+                    <input 
+                        type="number" 
+                        id="amount" 
+                        class="form-input" 
+                        value="100"
+                        min="1"
+                        required
+                    >
+                </div>
+
+                <div class="card" style="background: var(--bg-light); text-align: center; padding: 1.5rem;">
+                    <div class="text-muted mb-1">סה"כ קלוריות</div>
+                    <div id="totalCalories" style="font-size: 2rem; color: var(--primary-color);">0</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full btn-large mt-3">
+                    ➕ הוסף לרשימה
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Check if user is logged in
+        const user = userManager.getCurrentUser();
+        if (!user) {
+            window.location.href = 'login.html';
+        }
+
+        let selectedFood = null;
+
+        // Display all foods initially
+        function displayFoods(foods) {
+            const resultsContainer = document.getElementById('foodResults');
+            
+            if (foods.length === 0) {
+                resultsContainer.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-state-icon">🔍</div>
+                        <p>לא נמצאו תוצאות</p>
+                        <p class="text-muted">נסה חיפוש אחר</p>
+                    </div>
+                `;
+                return;
+            }
+
+            resultsContainer.innerHTML = foods.map(food => `
+                <div class="food-card ${selectedFood?.id === food.id ? 'selected' : ''}" 
+                     onclick="selectFood('${food.id}')">
+                    <div class="food-card-content">
+                        <img src="${food.imageUrl}" alt="${food.name}" class="food-image">
+                        <div class="food-info">
+                            <div class="food-name">${food.name}</div>
+                            <div class="food-details">${food.calories} קלוריות ל-100 גרם</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Select food
+        function selectFood(foodId) {
+            const foods = foodManager.getAllFoods();
+            selectedFood = foods.find(f => f.id === foodId);
+            
+            if (selectedFood) {
+                // Update selected state
+                displayFoods(foodManager.getAllFoods());
+                
+                // Show selected food card
+                document.getElementById('selectedFoodCard').style.display = 'block';
+                
+                // Update preview
+                document.getElementById('selectedFoodPreview').innerHTML = `
+                    <img src="${selectedFood.imageUrl}" alt="${selectedFood.name}" class="food-image" style="width: 100px; height: 100px;">
+                    <div class="food-info">
+                        <div class="food-name">${selectedFood.name}</div>
+                        <div class="food-details">${selectedFood.calories} קלוריות ל-100 גרם</div>
+                    </div>
+                `;
+                
+                // Update total calories
+                updateTotalCalories();
+                
+                // Scroll to selected food
+                document.getElementById('selectedFoodCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // Update total calories
+        function updateTotalCalories() {
+            if (!selectedFood) return;
+            
+            const amount = parseInt(document.getElementById('amount').value) || 0;
+            const total = Math.round((selectedFood.calories * amount) / 100);
+            document.getElementById('totalCalories').textContent = total;
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const query = e.target.value;
+            const foods = foodManager.searchFoods(query);
+            displayFoods(foods);
+        });
+
+        // Amount change
+        document.getElementById('amount').addEventListener('input', updateTotalCalories);
+
+        // Add food form
+        document.getElementById('addFoodForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (!selectedFood) return;
+            
+            const amount = parseInt(document.getElementById('amount').value);
+            
+            if (amount > 0) {
+                foodManager.addConsumedFood(selectedFood, amount);
+                
+                // Show success message
+                alert('המאכל נוסף בהצלחה! 🎉');
+                
+                // Redirect to dashboard
+                window.location.href = 'dashboard.html';
+            }
+        });
+
+        // Initial display
+        displayFoods(foodManager.getAllFoods());
+    </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!-- 
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>פאנל ניהול</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card admin-card">
+      <header class="card-header">
+        <h1>פאנל ניהול</h1>
+        <p>ניהול משתמשים ומאכלים</p>
+        <div style="display:flex; gap:10px; justify-content:flex-start; align-items:center;">
+          <button id="btnLogout" class="btn btn-outline">התנתק</button>
+          <div id="adminNameBadge" class="pill" style="margin-left:8px;"></div>
+        </div>
+      </header>
+
+      <section class="card-body">
+        <div class="controls" style="display:flex; gap:12px; align-items:center; margin-bottom:1rem;">
+          <input id="searchInput" placeholder="חפש משתמש לפי שם, מייל או תפקיד..." class="form-input" style="flex:1" />
+          <button id="btnSearch" class="btn btn-primary">חפש</button>
+          <button id="btnClear" class="btn btn-outline">רענן</button>
+        </div>
+
+        <h2>רשימת משתמשים</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>שם משתמש</th>
+                <th>מייל</th>
+                <th>תפקיד</th>
+                <th>פעולות</th>
+              </tr>
+            </thead>
+            <tbody id="userTableBody"></tbody>
+          </table>
+        </div>
+        <div id="adminMessage" style="color:red; margin-top:12px;"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../js/admin-panel.js"></script>
+</body>
+</html>
+ -->
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>פאנל ניהול</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card admin-card">
+      <header class="card-header">
+        <h1>פאנל ניהול</h1>
+        <p>ניהול משתמשים ומאכלים</p>
+        <div style="display:flex; gap:10px; justify-content:flex-start; align-items:center;">
+          <button id="btnLogout" class="btn btn-outline">התנתק</button>
+          <div id="adminNameBadge" class="pill" style="margin-left:8px;"></div>
+        </div>
+      </header>
+
+      <div class="tabs-list">
+        <button class="tab-button active" data-tab="usersTab">ניהול משתמשים</button>
+        <button class="tab-button" data-tab="foodsTab">ניהול מאכלים</button>
+      </div>
+
+      <!-- 🧍 טאב משתמשים -->
+      <section id="usersTab" class="tab-content active">
+        <div class="controls" style="display:flex; gap:12px; align-items:center; margin-bottom:1rem;">
+          <input id="searchInput" placeholder="חפש משתמש לפי שם, מייל או תפקיד..." class="form-input" style="flex:1" />
+          <button id="btnSearch" class="btn btn-primary">חפש</button>
+          <button id="btnClear" class="btn btn-outline">רענן</button>
+        </div>
+        <h2>רשימת משתמשים</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>שם משתמש</th>
+                <th>מייל</th>
+                <th>תפקיד</th>
+                <th>פעולות</th>
+              </tr>
+            </thead>
+            <tbody id="userTableBody"></tbody>
+          </table>
+        </div>
+        <div id="adminMessage" style="color:red; margin-top:12px;"></div>
+      </section>
+
+      <!-- 🍎 טאב מאכלים -->
+      <section id="foodsTab" class="tab-content">
+        <div class="controls" style="display:flex; gap:12px; align-items:center; margin-bottom:1rem;">
+          <input id="foodSearchInput" placeholder="חפש מאכל לפי שם..." class="form-input" style="flex:1" />
+          <button id="btnFoodSearch" class="btn btn-primary">חפש</button>
+          <button id="btnFoodClear" class="btn btn-outline">רענן</button>
+          <button id="btnAddFood" class="btn btn-secondary">➕ הוסף מאכל</button>
+        </div>
+
+        <h2>רשימת מאכלים</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>שם</th>
+                <th>קלוריות</th>
+                <th>תיאור</th>
+                <th>תמונה</th>
+                <th>פעולות</th>
+              </tr>
+            </thead>
+            <tbody id="foodTableBody"></tbody>
+          </table>
+        </div>
+        <div id="foodMessage" style="color:red; margin-top:12px;"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../js/admin-panel.js"></script>
+</body>
+</html>

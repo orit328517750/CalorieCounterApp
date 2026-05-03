@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyCal - הרשמה</title>
+    <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../CSS/register.css"> <!-- אופציונלי -->
+</head>
+<body>
+    <div class="auth-container">
+        <div class="card auth-card">
+            <div class="logo-container">
+                <div class="logo">🍎</div>
+            </div>
+
+            <div class="text-center mb-4">
+                <h1>הרשמה למערכת</h1>
+                <p class="text-muted">צור חשבון חדש ב-MyCal</p>
+            </div>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label class="form-label" for="name">שם משתמש</label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        class="form-input" 
+                        placeholder="הכנס שם משתמש"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">דוא"ל</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        class="form-input" 
+                        placeholder="your@email.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">סיסמה</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        class="form-input" 
+                        placeholder="••••••••"
+                        required
+                        minlength="6"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="confirmPassword">אישור סיסמה</label>
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        class="form-input" 
+                        placeholder="••••••••"
+                        required
+                    >
+                </div>
+
+                <div id="errorContainer"></div>
+
+                <button type="submit" class="btn btn-primary btn-full btn-large">
+                    הירשם
+                </button>
+            </form>
+
+            <div class="text-center mt-3">
+                <a href="login.html" class="link">
+                    ← כבר רשום? התחבר כאן
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../JS/register.js"></script>
+</body>
+</html>
